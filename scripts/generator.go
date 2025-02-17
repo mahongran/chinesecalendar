@@ -10,8 +10,8 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/wangzeping722/chinesecalendar"
-	. "github.com/wangzeping722/chinesecalendar/internal"
+	"github.com/mahongran/chinesecalendar"
+	. "github.com/mahongran/chinesecalendar/internal"
 )
 
 const dateTypeWorkday = 1
@@ -662,7 +662,7 @@ package chinesecalendar
 
 import (
 	"time"
-	. "github.com/wangzeping722/chinesecalendar/internal"
+	. "github.com/mahongran/chinesecalendar/internal"
 )
 
 var (

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/wangzeping722/chinesecalendar"
+	"github.com/mahongran/chinesecalendar"
 )
 
 func main() {
