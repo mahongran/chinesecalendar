@@ -97,6 +97,25 @@ func (ag *arrangement) generateHolidays() {
 	sort.Sort(ag.InLieuDayList)
 }
 
+func (ag *arrangement) Y2027() {
+	// 来源：Python chinese_calendar 包的 2027 数据（国务院通知：https://www.gov.cn/zhengce/content/202611/content_7085101.htm，未核对原文）
+	// 一、元旦：1月1日（周五）至3日（周日）放假，共3天。
+	// 二、春节：2月5日（除夕、周五）至13日（正月初八、周六）放假调休，共9天。1月31日（周日）、2月14日（周日）上班。
+	// 三、清明节：4月3日（周六）至5日（周一）放假，共3天。
+	// 四、劳动节：5月1日（周六）至5日（周三）放假调休，共5天。5月8日（周六）上班。
+	// 五、端午节：6月9日（周三）放假1天。
+	// 六、中秋节：9月15日（周三）放假1天。
+	// 七、国庆节：10月1日（周五）至7日（周四）放假调休，共7天。9月26日（周日）、10月9日（周六）上班。
+	ag.yearAt(2027).
+		nyd().rest(1, 1).to(1, 3).
+		sf().rest(2, 5).to(2, 13).work(1, 31).work(2, 14).inLieu(2, 11).
+		tsd().rest(4, 3).to(4, 5).
+		ld().rest(5, 1).to(5, 5).work(5, 8).
+		dbf().rest(6, 9).
+		maf().rest(9, 15).
+		nd().rest(10, 1).to(10, 7).work(9, 26).work(10, 9)
+}
+
 func (ag *arrangement) Y2026() {
 	// https://www.gov.cn/zhengce/content/202511/content_7047090.htm
 	// 一、元旦：1月1日（周四）至3日（周六）放假调休，共3天。1月4日（周日）上班。
